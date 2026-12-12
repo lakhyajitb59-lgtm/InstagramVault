@@ -1,0 +1,11 @@
+# Instagram Vault Android
+Android Studio / Chaquopy project, based on the supplied Flask app. Android 10+, ARM64 and x86_64. No Termux or external server. Internet is needed for Instagram.
+
+## Build without installing Android Studio (GitHub Actions)
+Create a private GitHub repository, upload the CONTENTS of this directory including .github/workflows/build.yml. Go to Actions > Build Android APK > Run workflow (a push also triggers it). On a successful run, download InstagramVault-APK under Artifacts, extract app-debug.apk, transfer to your phone and install. Enable Install unknown apps for the app opening the APK if Android asks. Debug signed for personal use; do not publish as a release.
+
+## Build locally
+Install Android Studio, Android SDK Platform 35, Build Tools 35.0.0, JDK 17, Python 3.11 and Gradle 8.9. Set ANDROID_HOME and put java, python and gradle on PATH. Alternatively open this folder in Android Studio and use Build > Build App Bundle(s) / APK(s) > Build APK(s). From terminal run `gradle assembleDebug` (or `build.sh` / `build.bat`). APK path: app/build/outputs/apk/debug/app-debug.apk. No Gradle wrapper binaries are bundled.
+
+## Use
+Open the app, acknowledge the Gallery notice, enter your own account credentials, and enter OTP if required. Pick a media category. Keep app open while downloading. A five second interval is applied between items. Android MediaStore saves video into Movies/Instagram Downloads/{category}, and images into Pictures/Instagram Downloads/{category}; gallery apps index them automatically. No read permission is required for adding new files. Staging files are private and deleted after publication. Repeated runs may create duplicate Gallery files. Session cookies are local; sign out clears the active session. Instagram may revoke sessions, rate limit, or require challenges beyond ordinary 2FA. Do not attempt to bypass those checks. Active stories only. This is unofficial and not affiliated with Instagram. Direct media enumeration replaces visual scrolling and link copying. Counts are discovered before downloading and may take time. No background service; Android may suspend or kill the process. Not compiled or tested against a live account or device in the authoring environment.
